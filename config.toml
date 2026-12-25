@@ -1,0 +1,26 @@
+data_dir = "data"
+
+[monitor]
+timezone = "America/Argentina/Buenos_Aires"
+window_start = "18:00"
+window_end = "03:00"          # puede cruzar la medianoche
+poll_seconds = 120
+capture_seconds = 300
+offline_polls_to_close = 2
+# Bits distintos (de 256) para considerar dos imágenes iguales. Es bajo a
+# propósito: la cámara puede ocupar una parte chica del cuadro.
+dhash_max_distance = 4
+# Los términos de Kick permiten cachear hasta 24 h; no subir de 23.
+retention_hours = 23
+
+[vision]
+host = "http://127.0.0.1:11434"   # solo local: las imágenes no salen de la PC
+model = "qwen3-vl:2b-instruct"
+timeout_seconds = 1800
+
+[[streamers]]
+name = "Davoo Xeneize"
+country_code = "AR"
+country_name = "Argentina"
+platform = "kick"
+slug = "davooxeneize"

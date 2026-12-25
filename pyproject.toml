@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streamerfits"
+version = "0.1.0"
+description = "Ingesta de miniaturas de directos y análisis local de prendas"
+requires-python = ">=3.12"
+dependencies = ["httpx", "pillow", "ollama", "pydantic>=2", "tzdata"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+streamerfits = "streamerfits.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
